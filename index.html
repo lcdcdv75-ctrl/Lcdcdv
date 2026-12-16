@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Comptoir du Catalogue de Vente</title>
+<meta name="claude:search" content="Site vitrine de catalogues de ventes aux enchères d'occasion, années 2011 à 2019. On parcourt le stock par maison de vente, thème ou année, on consulte la fiche de chaque catalogue et on contacte le vendeur ou on va voir ses annonces eBay. Vitrine bordeaux avec une pile de catalogues dessinée et des couvertures colorées, façon bouquiniste en ligne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f4,#16090d);--ink:light-dark(#1d1416,#f4ecec);--mut:light-dark(#6b5a5d,#bca9ad);--wine:#5c1124;--wine2:light-dark(#7a1a31,#3a0a16);--acc:#ff6a3d;--card:light-dark(#fff,#24131a);--line:light-dark(#e7dcd8,#3c2229)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.05;margin:0}
+a{color:inherit}
+button,select,input{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:20;background:var(--wine);color:#fff;padding:10px max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+nav b{font-family:"Playfair Display",serif;font-size:20px;flex:1}
+nav a{text-decoration:none;opacity:.9}
+nav a:hover{opacity:1;text-decoration:underline}
+#cartBtn{text-decoration:none!important;display:inline-flex;align-items:center;background:var(--acc);color:#1d0b07;border:0;border-radius:24px;padding:10px 18px;font-weight:600;min-height:44px}
+header{background:var(--wine);color:#fff}
+header .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+header h1{font-size:clamp(34px,5vw,52px)}
+header p{font-size:17px;max-width:34em;color:#f3dfe3}
+.figs{display:flex;gap:28px;flex-wrap:wrap;margin-top:24px}
+.figs div{font-size:14px;color:#f3dfe3}
+.figs strong{display:block;font:700 34px/1 "Playfair Display",serif;color:#fff}
+.cta{display:inline-block;margin-top:24px;background:#fff;color:var(--wine);padding:12px 22px;border-radius:26px;font-weight:600;text-decoration:none}
+svg.pile{width:100%;height:auto;display:block}
+@media(max-width:760px){header .in{grid-template-columns:1fr}svg.pile{max-height:260px}}
+.rare{background:var(--wine2);color:#fff}
+.rare h2{font-size:clamp(28px,3.5vw,40px)}
+.rare p{color:#f0d9de;margin:8px 0 20px}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.strip .c{flex:0 0 220px;scroll-snap-align:start}
+.tools{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+.tools input,.tools select{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+@media(max-width:800px){.tools{grid-template-columns:1fr 1fr}.tools #q{grid-column:1/-1}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 14px;min-height:40px;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--wine);color:#fff;border-color:var(--wine)}
+#count{color:var(--mut);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;color:var(--ink)}
+.cov{aspect-ratio:3/4;padding:16px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;cursor:pointer;border:0;text-align:left;width:100%;position:relative}
+.cov::after{content:"";position:absolute;inset:8px;border:1px solid rgba(255,255,255,.35);pointer-events:none}
+.cov .h{font-size:13px;opacity:.9}
+.cov .tt{font:700 19px/1.15 "Playfair Display",serif;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.cov .dt{font-size:13px;opacity:.9}
+.tag{position:absolute;top:14px;right:14px;background:var(--acc);color:#1d0b07;font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;z-index:1}
+.meta{padding:12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.meta .th{font-size:13px;color:var(--mut)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.pr{font:700 22px/1 "Playfair Display",serif}
+.add{border:0;background:var(--wine);color:#fff;border-radius:22px;padding:8px 14px;min-height:44px;font-weight:600}
+.add.in-cart{background:transparent;color:var(--ink);border:1px solid var(--line)}
+#more{display:block;margin:28px auto 0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:24px;padding:10px 24px;min-height:44px}
+.how{background:var(--wine);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:24px}
+.steps div{border-top:2px solid var(--acc);padding-top:12px;color:#f3dfe3}
+.steps strong{display:block;color:#fff;font-size:18px;margin-bottom:4px}
+footer{background:#2a0710;color:#e8d3d8;font-size:15px}
+footer .in{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+dialog{border:0;border-radius:14px;padding:0;max-width:min(560px,94vw);width:100%;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(20,4,8,.6)}
+.dl{padding:22px}
+.dl h3{font-size:26px;margin-bottom:6px}
+.dl dl{display:grid;grid-template-columns:8em minmax(0,1fr);gap:6px 12px;margin:16px 0}
+.dl dt{color:var(--mut)}.dl dd{margin:0}
+.x{float:right;border:0;background:none;color:var(--ink);font-size:26px;width:44px;height:44px;margin:-10px -10px 0 0}
+.li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.li button{border:0;background:none;color:var(--mut);text-decoration:underline;min-height:36px}
+.tot{display:flex;justify-content:space-between;font-weight:600;font-size:18px;margin:14px 0}
+form label{display:block;font-size:14px;color:var(--mut);margin-top:10px}
+form input,form textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.big{width:100%;border:0;background:var(--acc);color:#1d0b07;border-radius:24px;padding:12px;font-weight:600;min-height:48px;margin-top:16px}
+pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;font-size:14px;max-height:260px;overflow:auto}
+.note{font-size:14px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="in"><b>Le Comptoir du Catalogue de Vente <small style="font:500 13px Inter,sans-serif;opacity:.75">LCDCDV</small></b><a href="#boutique">Le stock</a><a href="#contact">Contact</a><a id="cartBtn" href="https://www.ebay.fr/sch/i.html?_ssn=lcdcdv" target="_blank" rel="noopener">Nos annonces eBay</a></div></nav>
+
+<header class="band"><div class="in">
+  <div>
+    <h1>Catalogues de ventes aux enchères, de Drouot à New York</h1>
+    <p>Notre stock de catalogues d'occasion de Sotheby's, Christie's, Pierre Bergé, Ader, Artcurial et bien d'autres, de 2011 à 2019. Bijoux, livres anciens, arts premiers, photographie, manuscrits : la documentation des collectionneurs, marchands et chercheurs, à petit prix.</p>
+    <div class="figs">
+      <div><strong id="fN">207</strong>catalogues en stock</div>
+      <div><strong id="fM">40+</strong>maisons de vente</div>
+      <div><strong>2011-2019</strong>ventes couvertes</div>
+    </div>
+    <a class="cta" href="#boutique">Parcourir le stock</a>
+  </div>
+  <svg class="pile" viewBox="0 0 520 420" role="img" aria-label="Pile de catalogues de ventes aux enchères">
+    <defs><linearGradient id="lt" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    <ellipse cx="270" cy="392" rx="220" ry="18" fill="#2a0710" opacity=".6"/>
+    <g font-family="Playfair Display, Georgia, serif" font-weight="700">
+      <rect x="70" y="330" width="400" height="56" rx="4" fill="#f4efe6"/><rect x="70" y="330" width="400" height="10" fill="#d9cfbf"/><text x="96" y="368" font-size="22" fill="#1d1416">SOTHEBY'S · Contemporary Art</text>
+      <rect x="92" y="282" width="370" height="48" rx="4" fill="#1f3b63"/><rect x="92" y="282" width="370" height="8" fill="#16304f"/><text x="114" y="314" font-size="20" fill="#fff">CHRISTIE'S · Art moderne</text>
+      <rect x="58" y="236" width="390" height="46" rx="4" fill="#ff6a3d"/><rect x="58" y="236" width="390" height="8" fill="#d9542c"/><text x="80" y="267" font-size="19" fill="#2a0710">PIERRE BERGÉ · Bibliothèque</text>
+      <rect x="84" y="192" width="360" height="44" rx="4" fill="#efe3c9"/><rect x="84" y="192" width="360" height="7" fill="#d6c6a3"/><text x="106" y="222" font-size="18" fill="#3a2a10">ADER · Lettres et manuscrits</text>
+      <rect x="70" y="150" width="380" height="42" rx="4" fill="#2c2c2c"/><rect x="70" y="150" width="380" height="7" fill="#151515"/><text x="92" y="179" font-size="18" fill="#e8d3a0">BINOCHE ET GIQUELLO · Arts premiers</text>
+      <g transform="rotate(-6 260 120)"><rect x="104" y="96" width="330" height="54" rx="4" fill="#fff"/><rect x="104" y="96" width="330" height="8" fill="#e4dbd6"/><text x="126" y="132" font-size="20" fill="#5c1124">ARTCURIAL · Bijoux</text></g>
+    </g>
+    <rect x="58" y="96" width="420" height="290" fill="url(#lt)" opacity=".5"/>
+  </svg>
+</div></header>
+
+<section class="band rare" id="recherches"><div class="in">
+  <h2>Les pièces recherchées</h2>
+  <p>Ventes de collections célèbres et grandes soirées : les catalogues que les collectionneurs gardent.</p>
+  <div class="strip" id="rare"></div>
+</div></section>
+
+<main class="band" id="boutique"><div class="in">
+  <h2 style="font-size:clamp(30px,4vw,44px)">Tout le stock</h2>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Chercher un titre, une collection, un expert…" aria-label="Recherche">
+    <select id="fh" aria-label="Maison de vente"></select>
+    <select id="fy" aria-label="Année"></select>
+    <select id="fp" aria-label="Budget"><option value="">Tous les prix</option><option value="5">5 € et moins</option><option value="10">10 € et moins</option><option value="99">Plus de 10 €</option></select>
+    <select id="fs" aria-label="Trier"><option value="rel">Mis en avant</option><option value="pa">Prix croissant</option><option value="pd">Prix décroissant</option><option value="yd">Plus récents</option><option value="ya">Plus anciens</option></select>
+  </div>
+  <div class="chips" id="chips"></div>
+  <p id="count"></p>
+  <div class="grid" id="grid"></div>
+  <button id="more" type="button">Voir plus</button>
+</div></main>
+
+<section class="band how" id="contact"><div class="in">
+  <h2 style="font-size:clamp(30px,4vw,44px)">Un catalogue vous intéresse ?</h2>
+  <div class="steps">
+    <div><strong>Sur eBay</strong>Une partie du stock est en vente sur notre boutique eBay. <a href="https://www.ebay.fr/sch/i.html?_ssn=lcdcdv" target="_blank" rel="noopener">Voir les annonces lcdcdv</a></div>
+    <div><strong>Par message</strong>Pour un titre qui n'est pas encore en ligne, écrivez-nous sur Instagram en citant sa référence. <a href="https://www.instagram.com/lcdcdv/" target="_blank" rel="noopener">@lcdcdv</a></div>
+    <div><strong>Plusieurs catalogues</strong>Les envois groupés reviennent moins cher : demandez-nous un lot sur un thème ou une maison.</div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="in">
+  <div><b style="font-family:'Playfair Display',serif;font-size:20px;color:#fff">Le Comptoir du Catalogue de Vente</b><br>Catalogues d'occasion, état décrit sur demande.</div>
+  <div>Retrouvez-nous aussi sur eBay (lcdcdv), Instagram (@lcdcdv), Pinterest et Twitter (lcdcdv75).</div>
+</div></footer>
+
+<dialog id="dlg"><div class="dl" id="dlb"></div></dialog>
+<dialog id="cart"><div class="dl">
+  <button class="x" type="button" data-close aria-label="Fermer">×</button>
+  <h3>Demander ce catalogue</h3>
+  <p>Copiez ce message et envoyez-le-nous sur Instagram, ou cherchez le titre dans nos annonces eBay.</p>
+  <pre id="msg"></pre>
+  <button class="big" type="button" id="copy">Copier le message</button>
+  <p class="note" id="cst" role="status"></p>
+  <p><a href="https://www.instagram.com/lcdcdv/" target="_blank" rel="noopener">Instagram @lcdcdv</a> · <a href="https://www.ebay.fr/sch/i.html?_ssn=lcdcdv" target="_blank" rel="noopener">eBay lcdcdv</a></p>
+</div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pal=['#5c1124','#1f3b63','#2c2c2c','#7a4a12','#20504a','#6b2f6b','#8a2a1c','#34406b','#4a3a2a','#a0452a'];
+const col=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return pal[h%pal.length]};
+let D=[],shown=24,theme='';
+const byId=id=>D.find(x=>x.id===id);
+
+const card=x=>`<article class="c">
+<button class="cov" type="button" data-open="${x.id}" style="background:${col(x.m)}" aria-label="Détails : ${esc(x.t)}">
+${x.rare?'<span class="tag">Recherché</span>':''}
+<span class="h">${esc(x.m)}${x.v?' · '+esc(x.v):''}</span><span class="tt">${esc(x.t)}</span><span class="dt">${esc(x.d||x.y)}</span></button>
+<div class="meta"><span class="th">${esc(x.th)} · réf. ${x.id}</span><div class="row"><span class="pr">${x.p} €</span>
+<button class="add" type="button" data-ask="${x.id}">Demander</button></div></div></article>`;
+
+const list=()=>{
+  const q=$('#q').value.trim().toLowerCase(),h=$('#fh').value,y=$('#fy').value,p=+$('#fp').value||0,s=$('#fs').value;
+  let r=D.filter(x=>(!theme||x.th===theme)&&(!h||x.m===h)&&(!y||x.y===y)&&(!p||(p===99?x.p>10:x.p<=p))&&(!q||[x.t,x.m,x.th,x.v,x.ex,x.f,x.lieu,x.y,'réf. '+x.id].join(' ').toLowerCase().includes(q)));
+  const f={pa:(a,b)=>a.p-b.p,pd:(a,b)=>b.p-a.p,yd:(a,b)=>(b.y||0)-(a.y||0),ya:(a,b)=>(a.y||9999)-(b.y||9999),rel:(a,b)=>(b.rare-a.rare)||(b.p-a.p)}[s];
+  return r.sort(f)};
+
+const render=()=>{
+  const r=list();
+  $('#count').textContent=r.length+' catalogue'+(r.length>1?'s':'')+(r.length?' · prix indicatifs':' : essayez une autre recherche');
+  $('#grid').innerHTML=r.slice(0,shown).map(card).join('');
+  $('#more').hidden=r.length<=shown;
+};
+
+const opts=(el,label,vals)=>{el.innerHTML=`<option value="">${label}</option>`+vals.map(v=>`<option>${esc(v)}</option>`).join('')};
+
+const detail=id=>{const x=byId(id);if(!x)return;
+  const rows=[['Référence',String(x.id)],['Maison',x.m],['Ville',x.v],['Date',x.d||x.y],['Lieu',x.lieu],['N° de vente',x.n],['Lots',x.lots],['Expert',x.ex],['À savoir',x.f]].filter(r=>r[1]);
+  $('#dlb').innerHTML=`<button class="x" type="button" data-close aria-label="Fermer">×</button><h3>${esc(x.t)}</h3><span class="th">${esc(x.th)}</span>
+<dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
+${x.u&&/^https:\/\//.test(x.u)?`<p><a href="${esc(x.u)}" target="_blank" rel="noopener">Voir la vente en ligne</a></p>`:''}
+<div class="row"><span class="pr">${x.p} €</span><button class="add" type="button" data-ask="${x.id}">Demander ce catalogue</button></div>`;
+  $('#dlg').showModal()};
+
+const ask=id=>{const x=byId(id);if(!x)return;
+  if($('#dlg').open)$('#dlg').close();
+  $('#msg').textContent=`Bonjour, le catalogue réf. ${x.id} « ${x.t} » (${x.m}, ${x.d||x.y}) est-il disponible ? Merci.`;
+  $('#cst').textContent='';$('#cart').showModal()};
+
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.ask)ask(+t.dataset.ask);
+  else if(t.dataset.open)detail(+t.dataset.open);
+  else if(t.hasAttribute('data-close'))t.closest('dialog').close();
+  else if(t.dataset.th!==undefined){theme=t.dataset.th;shown=24;document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b===t));render()}
+});
+['q','fh','fy','fp','fs'].forEach(i=>$('#'+i).addEventListener('input',()=>{shown=24;render()}));
+$('#more').addEventListener('click',()=>{shown+=24;render()});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#msg').textContent);$('#cst').textContent='Message copié.'}catch(e){$('#cst').textContent='Copie impossible ici : sélectionnez le texte ci-dessus.'}});
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+
+fetch('data.json').then(r=>r.json()).then(j=>{
+  D=j;
+  const houses=[...new Set(D.map(x=>x.m))].sort((a,b)=>a.localeCompare(b,'fr'));
+  $('#fN').textContent=D.length;$('#fM').textContent=houses.filter(h=>h!=='À identifier').length;
+  opts($('#fh'),'Toutes les maisons',houses);
+  opts($('#fy'),'Toutes les années',[...new Set(D.map(x=>x.y).filter(Boolean))].sort());
+  const ths=Object.entries(D.reduce((a,x)=>(a[x.th]=(a[x.th]||0)+1,a),{})).sort((a,b)=>b[1]-a[1]);
+  $('#chips').innerHTML=`<button type="button" data-th="" aria-pressed="true">Tous</button>`+ths.map(([t,n])=>`<button type="button" data-th="${esc(t)}" aria-pressed="false">${esc(t)} (${n})</button>`).join('');
+  $('#rare').innerHTML=D.filter(x=>x.rare).sort((a,b)=>b.p-a.p).map(card).join('');
+  render();
+}).catch(()=>{$('#count').textContent='Le stock n\'a pas pu être chargé. Rechargez la page.'});
+}
+</script>
+</body>
+</html>
