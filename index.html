@@ -84,6 +84,41 @@ form input,form textarea{width:100%;padding:10px;border:1px solid var(--line);bo
 .big{width:100%;border:0;background:var(--acc);color:#1d0b07;border-radius:24px;padding:12px;font-weight:600;min-height:48px;margin-top:16px}
 pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;font-size:14px;max-height:260px;overflow:auto}
 .note{font-size:14px;color:var(--mut)}
+@media(max-width:600px){
+nav{padding:8px 14px}
+nav .in{flex-wrap:nowrap;gap:10px}
+nav b{font-size:16px;line-height:1.15}
+nav b small,nav .in>a:not(#cartBtn){display:none}
+#cartBtn{padding:6px 14px;min-height:38px;font-size:14px;white-space:nowrap}
+html{scroll-padding-top:60px}
+header h1{font-size:30px}
+header p{font-size:16px}
+header .in{gap:16px}
+svg.pile{display:none}
+.figs{gap:16px 24px;margin-top:16px}
+.figs strong{font-size:26px}
+.cta{margin-top:18px}
+.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-right:-14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:0 0 auto;white-space:nowrap}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.strip .c{flex-basis:160px}
+.cov{padding:10px}
+.cov::after{inset:5px}
+.cov .h,.cov .dt{font-size:11px}
+.cov .h{padding-right:0;margin-top:18px}
+.cov .tt{font-size:15px;-webkit-line-clamp:5}
+.tag{top:8px;right:8px;font-size:10px;padding:1px 6px}
+.meta{padding:8px 10px}
+.meta .th{font-size:12px}
+.row{flex-wrap:wrap;gap:6px}
+.pr{font-size:19px}
+.add{flex:1 1 100%;padding:6px 10px;min-height:40px;font-size:14px}
+.dl{padding:16px}
+.dl h3{font-size:22px}
+.dl dl{grid-template-columns:6.5em minmax(0,1fr)}
+dialog{max-height:90dvh;overflow:auto}
+}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
