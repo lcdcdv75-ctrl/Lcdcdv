@@ -5,6 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le Comptoir du Catalogue de Vente</title>
 <meta name="claude:search" content="Site vitrine de catalogues de ventes aux enchères d'occasion, années 2011 à 2019. On parcourt le stock par maison de vente, thème ou année, on consulte la fiche de chaque catalogue et on contacte le vendeur ou on va voir ses annonces eBay. Vitrine bordeaux avec une pile de catalogues dessinée et des couvertures colorées, façon bouquiniste en ligne.">
+<meta name="description" content="Catalogues de ventes aux enchères d'occasion (2011-2019) : Sotheby's, Christie's, Artcurial, Drouot… Parcourez le stock par maison, thème ou année et retrouvez nos annonces eBay.">
+<link rel="canonical" href="https://lcdcdv75-ctrl.github.io/Lcdcdv/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Le Comptoir du Catalogue de Vente">
+<meta property="og:title" content="Le Comptoir du Catalogue de Vente – catalogues de ventes aux enchères">
+<meta property="og:description" content="Catalogues de ventes aux enchères d'occasion, 2011-2019, par maison, thème ou année.">
+<meta property="og:url" content="https://lcdcdv75-ctrl.github.io/Lcdcdv/">
+<!-- Google Search Console : remplacer REMPLACER_CODE par le code de validation (méthode « Balise HTML ») -->
+<!-- <meta name="google-site-verification" content="REMPLACER_CODE"> -->
+<script>
+/* Google Analytics 4 avec consentement (CNIL) : rien n'est chargé ni déposé tant que le visiteur n'a pas accepté. */
+window.GA_ID='G-7SXHXS9L4T';
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
+function lcLoadGA(){if(!/^G-[A-Z0-9]+$/.test(GA_ID)||window.lcGA)return;window.lcGA=1;gtag('consent','update',{analytics_storage:'granted'});var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);gtag('js',new Date());gtag('config',GA_ID)}
+try{if(localStorage.getItem('lc-consent')==='oui')lcLoadGA()}catch(e){}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -120,6 +137,9 @@ svg.pile{display:none}
 dialog{max-height:90dvh;overflow:auto}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+#ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:560px;margin:0 auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 8px 30px #0003;font-size:14px}
+#ck p{margin:0 0 10px}#ck div{display:flex;gap:8px;flex-wrap:wrap}#ck button{border:1px solid var(--line);background:transparent;color:inherit;border-radius:20px;padding:8px 16px;min-height:40px}#ck button.ok{background:var(--wine);color:#fff;border-color:var(--wine)}
+.cklink{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font-size:inherit}
 </style>
 </head>
 <body>
@@ -183,7 +203,7 @@ dialog{max-height:90dvh;overflow:auto}
 
 <footer class="band"><div class="in">
   <div><b style="font-family:'Playfair Display',serif;font-size:20px;color:#fff">Le Comptoir du Catalogue de Vente</b><br>Catalogues d'occasion, état décrit sur demande.</div>
-  <div>Retrouvez-nous aussi sur eBay (lcdcdv), Instagram (@lcdcdv), <a href="https://fr.pinterest.com/lcdcdv75/" target="_blank" rel="noopener">Pinterest (lcdcdv75)</a> et Twitter (lcdcdv75).</div>
+  <div>Retrouvez-nous aussi sur eBay (lcdcdv), Instagram (@lcdcdv), <a href="https://fr.pinterest.com/lcdcdv75/" target="_blank" rel="noopener">Pinterest (lcdcdv75)</a> et Twitter (lcdcdv75).<br><button class="cklink" type="button" id="ckOpen" hidden>Gérer les cookies</button></div>
 </div></footer>
 
 <dialog id="dlg"><div class="dl" id="dlb"></div></dialog>
@@ -264,6 +284,21 @@ fetch('data.json').then(r=>r.json()).then(j=>{
   render();
 }).catch(()=>{$('#count').textContent='Le stock n\'a pas pu être chargé. Rechargez la page.'});
 }
+</script>
+<div id="ck" role="dialog" aria-label="Cookies" hidden>
+  <p>Nous aimerions mesurer la fréquentation du site avec Google Analytics (cookies de mesure d'audience). Vous pouvez accepter ou refuser, votre choix est sans effet sur la navigation.</p>
+  <div><button class="ok" type="button" data-ck="oui">Accepter</button><button type="button" data-ck="non">Refuser</button></div>
+</div>
+<script>
+(function(){var b=document.getElementById('ck');if(!/^G-[A-Z0-9]+$/.test(window.GA_ID||''))return;
+var c=null;try{c=localStorage.getItem('lc-consent')}catch(e){}
+if(!c)b.hidden=false;
+b.addEventListener('click',function(e){var v=e.target.getAttribute&&e.target.getAttribute('data-ck');if(!v)return;try{localStorage.setItem('lc-consent',v)}catch(e){}b.hidden=true;if(v==='oui')lcLoadGA();else if(window.lcGA){gtag('consent','update',{analytics_storage:'denied'})}});
+var o=document.getElementById('ckOpen');o.hidden=false;o.addEventListener('click',function(){b.hidden=false});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.lcGA)return;var h=a.href;
+if(h.indexOf('ebay.')>-1)gtag('event','clic_ebay',{link_url:h});else if(h.indexOf('instagram.')>-1)gtag('event','clic_instagram',{link_url:h})});
+document.getElementById('copy').addEventListener('click',function(){if(window.lcGA)gtag('event','demande_catalogue',{texte:(document.getElementById('msg').textContent||'').slice(0,90)})});
+})();
 </script>
 </body>
 </html>
