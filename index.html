@@ -68,7 +68,7 @@ svg.pile{width:100%;height:auto;display:block}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}
 .c{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;color:var(--ink)}
 .cov{aspect-ratio:3/4;padding:16px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;cursor:pointer;border:0;text-align:left;width:100%;position:relative}
-.cov::after{content:"";position:absolute;inset:8px;border:1px solid rgba(255,255,255,.35);pointer-events:none}
+.cov[data-img]{justify-content:flex-end;background-blend-mode:normal}.cov[data-img] .h,.cov[data-img] .tt,.cov[data-img] .dt{display:none}.cov::after{content:"";position:absolute;inset:8px;border:1px solid rgba(255,255,255,.35);pointer-events:none}
 .cov .h{font-size:13px;opacity:.9}
 .cov .tt{font:700 19px/1.15 "Playfair Display",serif;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 .cov .dt{font-size:13px;opacity:.9}
@@ -227,7 +227,7 @@ let D=[],shown=24,theme='';
 const byId=id=>D.find(x=>x.id===id);
 
 const card=x=>`<article class="c">
-<button class="cov" type="button" data-open="${x.id}" style="background:${col(x.m)}" aria-label="Détails : ${esc(x.t)}">
+<button class="cov" type="button" data-open="${x.id}" style="background:${x.img?`#222 url(${esc(x.img)}) center/cover`:col(x.m)}"${x.img?' data-img="1"':''} aria-label="Détails : ${esc(x.t)}">
 ${x.rare?'<span class="tag">Recherché</span>':''}
 <span class="h">${esc(x.m)}${x.v?' · '+esc(x.v):''}</span><span class="tt">${esc(x.t)}</span><span class="dt">${esc(x.d||x.y)}</span></button>
 <div class="meta"><span class="th">${esc(x.th)} · réf. ${x.id}</span><div class="row"><span class="pr">${x.p} €</span>
@@ -253,7 +253,8 @@ const detail=id=>{const x=byId(id);if(!x)return;
   $('#dlb').innerHTML=`<button class="x" type="button" data-close aria-label="Fermer">×</button><h3>${esc(x.t)}</h3><span class="th">${esc(x.th)}</span>
 <dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
 ${x.u&&/^https:\/\//.test(x.u)?`<p><a href="${esc(x.u)}" target="_blank" rel="noopener">Voir la vente en ligne</a></p>`:''}
-<div class="row"><span class="pr">${x.p} €</span><button class="add" type="button" data-ask="${x.id}">Demander ce catalogue</button></div>`;
+${x.img?`<img src="${esc(x.img)}" alt="Couverture du catalogue ${esc(x.t)}" loading="lazy" style="width:100%;max-height:60vh;object-fit:contain;margin:8px 0;border-radius:8px">`:''}
+<div class="row"><span class="pr">${x.p} €</span>${x.e&&/^https:\/\/www\.ebay\.fr\/itm\/\d+$/.test(x.e)?`<a class="add" href="${esc(x.e)}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">Acheter sur eBay</a>`:''}<button class="add" type="button" data-ask="${x.id}">Demander ce catalogue</button></div>`;
   $('#dlg').showModal()};
 
 const ask=id=>{const x=byId(id);if(!x)return;
